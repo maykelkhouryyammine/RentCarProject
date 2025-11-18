@@ -83,7 +83,9 @@ public class AdminAddCar {
                 "Edit csv",
                 "See Messages",
                 "Edit Car",
-                "Search Client"
+                "Search Client",
+                "Search Car",
+                "Edit Admin"
         );
         menuList.setPrefHeight(400);
         menuList.setStyle(
@@ -121,6 +123,21 @@ public class AdminAddCar {
                     stage.setScene(adminSearchClient.getScene());
                     break;
 
+                case "Create Admin":
+                    CreateAdmin ca=new CreateAdmin(stage,loggedInAdmin);
+                    stage.setScene(ca.getScene());
+                    break;
+
+
+                case "Edit Admin":
+                    EditAdmin ea=new EditAdmin(stage,loggedInAdmin);
+                    stage.setScene(ea.getScene());
+                    break;
+
+                case "Search Car":
+                    AdminSearchCar as=new AdminSearchCar(stage,loggedInAdmin);
+                    stage.setScene(as.getScene());
+                    break;
                     // you can add other options later like:
                 // case "📋 View All Cars":
                 //      new AdminViewCars(stage, loggedInAdmin);

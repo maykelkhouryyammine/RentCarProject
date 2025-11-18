@@ -256,12 +256,12 @@ public class RentACarStage {
             boolean matchesBrand = selectedBrand.equals("All Brands") ||
                     car.getBrand().equals(selectedBrand);
 
-            // Availability filter
+            // Availability filter - ✅ Use real-time check
             boolean matchesAvailability = true;
             if (availabilityStatus.equals("Available Only")) {
-                matchesAvailability = car.isAvailable();
+                matchesAvailability = !db.isCarRentedNow(car.getId());
             } else if (availabilityStatus.equals("Rented Only")) {
-                matchesAvailability = !car.isAvailable();
+                matchesAvailability = db.isCarRentedNow(car.getId());
             }
 
             // Price filter
@@ -346,7 +346,7 @@ public class RentACarStage {
         carName.setStyle("-fx-text-fill: white;");
 
         // Car ID
-        Label carId = new Label("ID: " + car.getId());
+        Label carId = new Label("Plate Number: " + car.getPlate_number());
         carId.setFont(Font.font("Arial", FontWeight.NORMAL, 12));
         carId.setStyle("-fx-text-fill: rgba(255, 255, 255, 0.5);");
 
@@ -361,8 +361,7 @@ public class RentACarStage {
         perDay.setStyle("-fx-text-fill: rgba(255, 255, 255, 0.6);");
         priceBox.getChildren().addAll(price, perDay);
 
-        // Availability
-        // ✅ Determine real-time availability
+        // Availability - ✅ Use real-time check
         boolean rentedNow = db.isCarRentedNow(car.getId());
 
         Label availability = new Label();
@@ -372,17 +371,13 @@ public class RentACarStage {
         if (rentedNow) {
             availability.setText("✗ Rented");
             availability.setStyle("-fx-background-color: rgba(239,68,68,0.2); -fx-text-fill:#EF4444; -fx-background-radius: 6;");
-        } else if (!car.isAvailable()) {
-            availability.setText("📅 Booked for Later");
-            availability.setStyle("-fx-background-color: rgba(234,179,8,0.2); -fx-text-fill:#EAB308; -fx-background-radius: 6;");
         } else {
             availability.setText("✓ Available");
             availability.setStyle("-fx-background-color: rgba(34,197,94,0.2); -fx-text-fill:#22C55E; -fx-background-radius: 6;");
         }
 
-
-        // Rent Button
-        Button rentBtn = new Button(car.isAvailable() ? "Rent Now" : "Book for Later");
+        // Rent Button - ✅ Use real-time availability instead of cached car.isAvailable()
+        Button rentBtn = new Button(rentedNow ? "View Details" : "Rent Now");
         rentBtn.setPrefWidth(220);
         rentBtn.setPrefHeight(40);
         rentBtn.setStyle(
@@ -390,16 +385,7 @@ public class RentACarStage {
                         "-fx-text-fill:white;-fx-font-weight:bold;-fx-background-radius:8;-fx-cursor:hand;"
         );
 
-// ✅ Even rented cars can open the description pane
-        rentBtn.setOnAction(e -> {
-            DescriptionPane descPane = new DescriptionPane(car, loggedInClient, db, stage);
-            Scene descScene = new Scene(descPane, 1400, 900);
-            stage.setScene(descScene);
-        });
-
-
-
-        // Open DescriptionPane when clicked
+        // ✅ Single event handler - open description pane for all cars
         rentBtn.setOnAction(e -> {
             DescriptionPane descPane = new DescriptionPane(car, loggedInClient, db, stage);
             Scene descScene = new Scene(descPane, 1400, 900);
@@ -460,7 +446,6 @@ public class RentACarStage {
             stage.setScene(rentacar.getScene());
         });
 
-
         HBox userSection = new HBox(10);
         userSection.setAlignment(Pos.CENTER);
 
@@ -484,11 +469,10 @@ public class RentACarStage {
         });
 
         userSection.getChildren().addAll(welcomeLabel, logoutBtn);
-        navbar.getChildren().addAll(logo, spacer, homeBtn, aboutBtn, contactBtn, rentBtn,myRentalBtn ,userSection);
+        navbar.getChildren().addAll(logo, spacer, homeBtn, aboutBtn, contactBtn, rentBtn, myRentalBtn, userSection);
 
         return navbar;
     }
-
 
     private Button createNavButton(String text, boolean active) {
         Button btn = new Button(text);

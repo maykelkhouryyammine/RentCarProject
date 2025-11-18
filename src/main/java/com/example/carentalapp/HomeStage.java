@@ -80,12 +80,7 @@ public class HomeStage {
         perDay.setStyle("-fx-text-fill: rgba(255, 255, 255, 0.6);");
         priceBox.getChildren().addAll(price, perDay);
 
-        Label availability = new Label(car.isAvailable() ? "✓ Available" : "✗ Rented");
-        availability.setStyle(
-                car.isAvailable()
-                        ? "-fx-background-color: rgba(34,197,94,0.2); -fx-text-fill:#22C55E;"
-                        : "-fx-background-color: rgba(239,68,68,0.2); -fx-text-fill:#EF4444;"
-        );
+
 
         Button rentBtn = new Button("Discover More");
         rentBtn.setPrefWidth(220);
@@ -98,7 +93,7 @@ public class HomeStage {
             stage.setScene(myRentalsStage.getScene());
         });
 
-        card.getChildren().addAll(carName, priceBox, availability, rentBtn);
+        card.getChildren().addAll(carName, priceBox, rentBtn);
 
         return card;
     }

@@ -442,11 +442,12 @@ public class AdminEditCar {
         ListView<String> menu = new ListView<>();
         menu.getItems().addAll(
                 "➕ Add Car",
-                "Edit Car",
                 "Edit csv",
                 "See Messages",
-                "Search Client"
-
+                "Edit Car",
+                "Search Client",
+                "Search Car",
+                "Edit Admin"
         );
         menu.setPrefHeight(400);
         menu.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
@@ -532,6 +533,13 @@ public class AdminEditCar {
                 break;
             case "Search Client":
                 stage.setScene(new AdminSearchClient(stage, loggedInAdmin).getScene());
+                break;
+            case "Create Admin":
+                stage.setScene(new CreateAdmin(stage,loggedInAdmin).getScene());
+            case "Edit Admin":
+                stage.setScene(new EditAdmin(stage,loggedInAdmin).getScene());
+            case "Search Car":
+                stage.setScene(new AdminSearchCar(stage,loggedInAdmin).getScene());
                 break;
         }
     }

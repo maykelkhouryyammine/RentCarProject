@@ -203,8 +203,10 @@ public class MessagesStage {
                 "➕ Add Car",
                 "Edit csv",
                 "See Messages",
-                "Edit car",
-                "Search Client"
+                "Edit Car",
+                "Search Client",
+                "Search Car",
+                "Edit Admin"
         );
         menu.setPrefHeight(400);
         menu.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
@@ -293,6 +295,20 @@ public class MessagesStage {
             case "Search Client":
                 AdminSearchClient ad=new AdminSearchClient(stage,loggedInAdmin);
                 stage.setScene(ad.getScene());
+                break;
+
+            case "Create Admin":
+                CreateAdmin ca=new CreateAdmin(stage,loggedInAdmin);
+                stage.setScene(ca.getScene());
+                break;
+
+            case "Edit Admin":
+                EditAdmin ea=new EditAdmin(stage,loggedInAdmin);
+                stage.setScene(ea.getScene());
+                break;
+
+            case "Search Car":
+                stage.setScene(new AdminSearchCar(stage,loggedInAdmin).getScene());
                 break;
         }
     }

@@ -99,8 +99,10 @@ public class ManagecsvStage {
                 "➕ Add Car",
                 "Edit csv",
                 "See Messages",
-                "Edit car",
-                "Search Client"
+                "Edit Car",
+                "Search Client",
+                "Search Car",
+                "Edit Admin"
         );
         menuList.setPrefHeight(400);
         menuList.setStyle(
@@ -129,6 +131,10 @@ public class ManagecsvStage {
                     stage.setScene(m.getScene());
                     break;
 
+                case "Search Car":
+                    stage.setScene(new AdminSearchCar(stage,loggedInAdmin).getScene());
+                    break;
+
                 case "Edit car":
                     AdminEditCar adminEditCar=new AdminEditCar(stage,loggedInAdmin);
                     stage.setScene(adminEditCar.getScene());
@@ -137,6 +143,17 @@ public class ManagecsvStage {
                 case "Search Client":
                     AdminSearchClient adminSearchClient=new AdminSearchClient(stage,loggedInAdmin);
                     stage.setScene(adminSearchClient.getScene());
+                    break;
+
+
+                case "Create Admin":
+                    CreateAdmin ca=new CreateAdmin(stage,loggedInAdmin);
+                    stage.setScene(ca.getScene());
+                    break;
+
+                case "Edit Admin":
+                    EditAdmin ea=new EditAdmin(stage,loggedInAdmin);
+                    stage.setScene(ea.getScene());
                     break;
                     // you can add other options later like:
                 // case "📋 View All Cars":
@@ -526,7 +543,7 @@ public class ManagecsvStage {
         Label name = new Label(car.getBrand() + " " + car.getModel());
         name.setStyle("-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;");
 
-        Label price = new Label(String.format("$%.2f / day", car.getPricePerDay()));
+        Label price = new Label(String.format("Plate_number"+ car.getPlate_number()));
         price.setStyle("-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 14px;");
 
         card.getChildren().addAll(iv, name, price);

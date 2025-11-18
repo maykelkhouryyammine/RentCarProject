@@ -8,6 +8,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) {
         // Create and show login page immediately
         CarRentalLogin login = new CarRentalLogin(stage);
+
         stage.setScene(login.getScene());
         stage.setTitle("Luxury Car Rental - Login");
         stage.show();

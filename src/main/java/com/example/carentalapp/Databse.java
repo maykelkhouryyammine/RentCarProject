@@ -601,4 +601,94 @@ public class Databse {
         }
     }
 
+    public boolean insertAdmin(Admin aToinsert,Admin loggedinAdmin) {
+        String query = "INSERT INTO admin (email, fname, lname, password,added_by) VALUES (?, ?, ?, ?, ?)";
+
+        try (PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, aToinsert.getEmail());
+            stmt.setString(2, aToinsert.getFname());
+            stmt.setString(3, aToinsert.getLname());
+            stmt.setString(4, aToinsert.getPassword());
+            stmt.setString(5, loggedinAdmin.getEmail());
+
+
+            int rowsInserted = stmt.executeUpdate();
+            return rowsInserted > 0; // ✅ true if successful
+
+        } catch (SQLIntegrityConstraintViolationException e) {
+            System.out.println("⚠️ Client with this email already exists: " + e.getMessage());
+            return false;
+
+        } catch (SQLException e) {
+            System.out.println("❌ Error inserting client: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public Admin getAdminByEmail(String email) {
+        String query = "SELECT * FROM admin WHERE email = ?";
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Admin a = new Admin();
+                a.setFname(rs.getString("fname"));
+                a.setLname(rs.getString("lname"));
+                a.setEmail(rs.getString("email"));
+                a.setPassword(rs.getString("password"));
+                return a;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public boolean updateAdmin(Admin admin) {
+        String query = "UPDATE admin SET fname=?, lname=?, password=? WHERE email=?";
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setString(1, admin.getFname());
+            ps.setString(2, admin.getLname());
+            ps.setString(3, admin.getPassword());
+            ps.setString(4, admin.getEmail());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public ArrayList<AdminSearchCar.RentalWithClient> fetchCarRentalsWithClients(int carId) {
+        ArrayList<AdminSearchCar.RentalWithClient> rentals = new ArrayList<>();
+        String query = "SELECT r.start_date, r.end_date, r.total_amount, " +
+                "car.pricePerDay, c.email, c.fname, c.lname " +
+                "FROM rent r " +
+                "JOIN client c ON r.client_email = c.email " +
+                "JOIN car ON r.car_id = car.id " +
+                "WHERE r.car_id = ? " +
+                "ORDER BY r.start_date DESC";
+
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, carId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                rentals.add(new AdminSearchCar.RentalWithClient(
+                        rs.getDate("start_date").toLocalDate(),
+                        rs.getDate("end_date").toLocalDate(),
+                        rs.getDouble("total_amount"),
+                        rs.getDouble("pricePerDay"),
+                        rs.getString("email"),
+                        rs.getString("fname"),
+                        rs.getString("lname")
+                ));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return rentals;
+    }
+
+
+
 }

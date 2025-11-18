@@ -89,7 +89,9 @@ public class AdminSearchClient {
                 "Edit csv",
                 "See Messages",
                 "Edit Car",
-                "Search Client"
+                "Search Client",
+                "Search Car",
+                "Edit Admin"
         );
         menuList.setPrefHeight(400);
         menuList.setStyle(
@@ -113,6 +115,10 @@ public class AdminSearchClient {
                     stage.setScene(manageCSV.getScene());
                     break;
 
+                case "Search Car":
+                    stage.setScene(new AdminSearchCar(stage,loggedInAdmin).getScene());
+                    break;
+
                 case "See Messages":
                     MessagesStage m = new MessagesStage(stage, loggedInAdmin);
                     stage.setScene(m.getScene());
@@ -126,6 +132,14 @@ public class AdminSearchClient {
                 case "Search Client":
                     showAllClientsView();
                     break;
+
+                case "Create Admin":
+                    CreateAdmin ca=new CreateAdmin(stage,loggedInAdmin);
+                    stage.setScene(ca.getScene());
+
+                case "Edit Admin":
+                    EditAdmin ea=new EditAdmin(stage,loggedInAdmin);
+                    stage.setScene(ea.getScene());
             }
         });
 
